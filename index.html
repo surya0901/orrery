@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="The solar system on any date from 1900 to 2050, on a screen or in a VR headset." />
+    <meta name="theme-color" content="#05060b" />
+    <title>Orrery</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305060b'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ffc46b'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='6' fill='none' stroke='%23f2eee4' stroke-width='1.2' transform='rotate(-20 16 16)'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a-scene
+      background="color: #05060b"
+      renderer="antialias: true; colorManagement: true; exposure: 1.05"
+      xr-mode-ui="enabled: false"
+      loading-screen="enabled: false"
+      cursor="rayOrigin: mouse; fuse: false"
+      raycaster="objects: .body"
+    >
+      <a-entity star-field></a-entity>
+      <a-entity id="system" solar-system></a-entity>
+      <a-entity id="view" orbit-view="system: #system; eye: #eye">
+        <a-entity id="eye" camera="fov: 42; far: 900; near: 0.02" look-controls="enabled: false" wasd-controls="enabled: false" position="0 0 0"></a-entity>
+        <a-entity class="hand" laser-controls="hand: left" raycaster="objects: .body; lineColor: #f4e2ac; far: 6"></a-entity>
+        <a-entity class="hand" laser-controls="hand: right" raycaster="objects: .body; lineColor: #f4e2ac; far: 6"></a-entity>
+      </a-entity>
+    </a-scene>
+
+    <nav id="planets" aria-label="Go to">
+      <button data-name="" aria-pressed="true">All of it</button>
+    </nav>
+
+    <section id="card" aria-live="polite" hidden>
+      <h1></h1>
+      <dl></dl>
+      <p></p>
+    </section>
+
+    <p id="event" hidden></p>
+
+    <form id="time" onsubmit="return false">
+      <div id="when">
+        <label id="date">
+          <span></span>
+          <input type="date" min="1900-01-01" max="2050-12-31" aria-label="Date" />
+        </label>
+        <div id="controls">
+          <button id="play" type="button">Pause</button>
+          <select id="speed" aria-label="Speed">
+            <option value="1">a day a second</option>
+            <option value="7" selected>a week a second</option>
+            <option value="30.44">a month a second</option>
+            <option value="365.25">a year a second</option>
+          </select>
+          <button id="today" type="button">Today</button>
+          <button id="stretch" type="button" aria-pressed="false">True distances</button>
+          <button id="enter-vr" type="button" hidden>Enter VR</button>
+        </div>
+      </div>
+      <div id="line">
+        <input id="scrub" type="range" step="1" aria-label="Date between 1900 and 2050" />
+        <ol id="marks"></ol>
+      </div>
+    </form>
+    <noscript>This page draws the solar system with JavaScript and WebGL.</noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

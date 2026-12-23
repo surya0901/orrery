@@ -1,0 +1,27 @@
+{
+  "name": "orrery",
+  "version": "1.0.0",
+  "description": "The solar system on any date from 1900 to 2050, on a desktop or in a VR headset",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test",
+    "textures": "node scripts/paint.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/jost": "^5.3.1",
+    "aframe": "^1.8.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "astronomy-engine": "^2.1.19",
+    "d3-geo": "^3.1.2",
+    "iwer": "^2.10.0",
+    "topojson-client": "^3.1.0",
+    "vite": "^6.4.6",
+    "world-atlas": "^2.0.2"
+  }
+}
