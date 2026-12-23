@@ -68,6 +68,20 @@ select:hover {
   outline-offset: 4px;
 }
 
+#flat {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  max-width: 26em;
+  margin: auto;
+  padding: var(--edge);
+  font-size: 1.3rem;
+}
+#flat a {
+  color: var(--sun);
+}
+
 /* ---------- planets ---------- */
 #planets {
   position: fixed;

@@ -15,8 +15,6 @@ await ready(scene);
 const system = $('#system').components['solar-system'];
 const view = $('#view').components['orbit-view'];
 
-if (!scene.renderer?.getContext()) document.body.append('This browser cannot draw 3D.');
-
 // ---------- the date ----------
 const longDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const scrub = $('#scrub');
